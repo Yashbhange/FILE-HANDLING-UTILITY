@@ -1,0 +1,57 @@
+import java.io.*;
+import java.util.*;
+
+public class FileHandlingUtility {
+
+    private static final String FILE_NAME = "sample.txt";
+
+    public static void main(String[] args) {
+        try {
+
+            writeToFile("Hello, this is the first line.\nThis is the second line.");
+
+            System.out.println("\n=== File Contents After Writing ===");
+            readFromFile();
+
+            modifyFile("This is the newly appended line.");
+
+            System.out.println("\n=== File Contents After Modification ===");
+            readFromFile();
+
+        } catch (IOException e) {
+            System.out.println("An error occurred while handling the file: " + e.getMessage());
+        }
+    }
+
+    public static void writeToFile(String content) throws IOException {
+        FileWriter writer = new FileWriter(FILE_NAME);
+        writer.write(content);
+        writer.close();
+        System.out.println("✅ Data written to file successfully.");
+    }
+
+    public static void readFromFile() throws IOException {
+        File file = new File(FILE_NAME);
+
+        if (!file.exists()) {
+            System.out.println("⚠ File not found.");
+            return;
+        }
+
+        BufferedReader reader = new BufferedReader(new FileReader(file));
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            System.out.println(line);
+        }
+
+        reader.close();
+    }
+
+    public static void modifyFile(String newContent) throws IOException {
+        FileWriter writer = new FileWriter(FILE_NAME, true);
+        writer.write("\n" + newContent);
+        writer.close();
+        System.out.println("✅ Data appended to file successfully.");
+    }
+}
